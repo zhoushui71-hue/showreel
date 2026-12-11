@@ -985,9 +985,7 @@
       <video id="showreelVideo" preload="metadata" playsinline src="demo_media/showreel/showreel_web.mp4"></video>
       <div class="reel-bumper reel-intro" id="reelIntro" aria-hidden="true">
         <div class="ri-grid"></div>
-        <div class="ri-scan"></div>
-        <div class="ri-ring"></div>
-        <div class="ri-sweep"></div>
+
         <div class="ri-hud tl">FX_SEQ <b>//</b> REEL_2027</div>
         <div class="ri-hud br">ZHB <b>///</b> VFX SHOWREEL</div>
         <div class="ri-core">
@@ -1001,17 +999,12 @@
         </div>
       </div>
       <div class="reel-bumper reel-outro" id="reelOutro" aria-hidden="true">
-        <div class="ri-grid"></div>
-        <div class="ri-scan"></div>
-        <div class="ri-ring"></div>
-        <div class="ri-sweep"></div>
+
         <div class="ri-hud tl">REEL_END <b>//</b> 2027</div>
         <div class="ri-hud br">ZHB <b>///</b> THANKS FOR WATCHING</div>
         <div class="ri-core">
-          <div class="ri-kicker">END OF SHOWREEL · 2027</div>
           <div class="ro-thanks"><img src="demo_media/brand/thankyou.png" alt="THANK YOU FOR WATCHING"></div>
           <div class="ri-rule"></div>
-          <div class="ri-sub">ZHOU HAIBIN · VISUAL EFFECTS · HOUDINI FX</div>
         </div>
       </div>
       <div class="pctrl" id="pctrl">
@@ -1611,6 +1604,9 @@ function $$(s){ return [...document.querySelectorAll(s)]; }
     });
     thanks._draw = { items: items, img: img, box: box, vw: vw };
   }
+  // 描边层与成图之间做交叉淡化，避免"画完突然切成图"的跳帧
+  const smoothstep01 = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const crossFade = (t, a, b) => smoothstep01((t - a) / (b - a));
   function syncBumperDraw(bumper, t){
     var mark = bumper.querySelector('.ri-mark');
     var d = mark && mark._draw;
@@ -1621,8 +1617,9 @@ function $$(s){ return [...document.querySelectorAll(s)]; }
         var p = Math.max(0, Math.min(1, (t - delay) / span));
         it.el.style.strokeDashoffset = (it.len * (1 - p)).toFixed(1);
       });
-      d.box.style.opacity = t < 1.35 ? '1' : '0';
-      d.img.style.opacity = t >= 1.02 ? '1' : '0';
+      const mB = crossFade(t, 0.95, 1.35);
+      d.box.style.opacity = (1 - mB).toFixed(3);
+      d.img.style.opacity = mB.toFixed(3);
     }
     var thanks = bumper.querySelector('.ro-thanks');
     if (thanks) {
@@ -1634,8 +1631,9 @@ function $$(s){ return [...document.querySelectorAll(s)]; }
           var pp = Math.max(0, Math.min(1, (t - delay) / 0.66));
           it.el.style.strokeDashoffset = (it.len * (1 - pp)).toFixed(1);
         });
-        td.box.style.opacity = t < 1.3 ? '1' : '0';
-        td.img.style.opacity = t >= 0.96 ? '1' : '0';
+        const tB = crossFade(t, 0.92, 1.20);
+        td.box.style.opacity = (1 - tB).toFixed(3);
+        td.img.style.opacity = tB.toFixed(3);
       }
     }
   }
