@@ -423,6 +423,7 @@
     transform-origin:center center;transition:border-color .3s,box-shadow .35s,transform .22s cubic-bezier(.2,.7,.2,1)}
   .ai-tile-landscape{grid-column:span 2;aspect-ratio:16/9}
   .ai-tile-portrait{grid-column:span 1}
+  .ai-tile-square{grid-column:span 1}
   .ai-tile.focusing{z-index:5;transform:translateY(-6px) scale(1.03);border-color:transparent;
     box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 34px rgba(255,47,120,.16)}
   .ai-tile.zoomed{z-index:60;transform:scale(3);border-color:transparent;
@@ -430,6 +431,7 @@
   .ai-tile > img,.ai-tile > video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
   /* 竖版铺满半宽格子（上下裁切，顶部对齐保住人物头部），与横版共用 8px 间距 */
   .ai-tile-portrait > img{object-fit:cover;object-position:center top;background:#0b0e15}
+  .ai-tile-square > img{object-fit:cover;object-position:center;background:#0b0e15}
   .ai-tile > img{transition:filter .35s}
   .ai-tile:hover > img{filter:brightness(1.08) saturate(1.03)}
   .ai-tile::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -2003,7 +2005,7 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => { reel02.unlockMedi
     usedSrc.add(srcKey);
     if (item.type === 'video' && item.poster) usedSrc.add(normSrc(item.poster));
     const tile = document.createElement('div');
-    const orient = (item.h > item.w) ? 'ai-tile-portrait' : 'ai-tile-landscape';
+    const orient = (item.h > item.w) ? 'ai-tile-portrait' : (item.h === item.w ? 'ai-tile-square' : 'ai-tile-landscape');
     if (item.type === 'video') {
       tile.className = 'ai-tile ai-tile-video paused at-cover ' + orient;
       tile.setAttribute('role', 'group');
