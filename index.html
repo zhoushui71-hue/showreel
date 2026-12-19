@@ -426,7 +426,7 @@
   .ai-tile-square{grid-column:span 1}
   .ai-tile.focusing{z-index:5;transform:translateY(-6px) scale(1.03);border-color:transparent;
     box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 34px rgba(255,47,120,.16)}
-  .ai-tile.zoomed{z-index:60;transform:scale(3);border-color:transparent;
+  .ai-tile.zoomed{z-index:60;transform:scale(2.1);border-color:transparent;
     box-shadow:0 26px 80px rgba(0,0,0,.8)}
   .ai-tile > img,.ai-tile > video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
   /* 竖版铺满半宽格子（上下裁切，顶部对齐保住人物头部），与横版共用 8px 间距 */
@@ -442,7 +442,7 @@
   .ai-wm-br{position:absolute;right:4px;bottom:4px;z-index:2;font-family:var(--mono);font-size:clamp(3.6px,.312vw,4.8px);line-height:1;
     letter-spacing:.18em;color:rgba(233,237,244,.88);white-space:nowrap;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.9)}
   .ai-wm-br b{color:var(--red);font-weight:400;margin:0 2px}
-  /* 悬停：先聚焦高亮、略放大 → 两条半圈描边 0.6s 同时走完并保留到放大前 → 放大到 3 倍时描边消失 */
+  /* 悬停：先聚焦高亮、略放大 → 两条半圈描边 0.6s 同时走完并保留到放大前 → 放大到 2.1 倍时描边消失 */
   .ai-ring{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .12s}
   .ai-tile.ringing .ai-ring{opacity:1}
   .ai-ring svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,47,120,.65))}
@@ -2088,12 +2088,12 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => { reel02.unlockMedi
     sync();
     videos.push(v);
   }
-  /* 鼠标悬停：先聚焦高亮并略微放大 → 两条边缘轮廓 0.6s 各走半圈（走到放大前不消失）→ 放大到 3 倍时轮廓消失（视频播放中也一样）；
+  /* 鼠标悬停：先聚焦高亮并略微放大 → 两条边缘轮廓 0.6s 各走半圈（走到放大前不消失）→ 放大到 2.1 倍时轮廓消失（视频播放中也一样）；
      按位置选 origin，尽量不超出视口和固定导航；只在 hover 设备启用 */
   const canHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
   function bindTileHover(tile){
     if (!canHover) return;
-    const ZOOM = 3;
+    const ZOOM = 2.1;
     const FALLBACK = 900;
     const nav = document.getElementById('nav');
     const paths = tile.querySelectorAll('.ai-ring path');
@@ -2104,13 +2104,19 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => { reel02.unlockMedi
       clearFallback();
       if (!tile.classList.contains('focusing')) return;
       const r = tile.getBoundingClientRect();
+      const m = (() => { const t = getComputedStyle(tile).transform; return t && t !== 'none' ? new DOMMatrixReadOnly(t) : null; })();
+      const sx = m ? m.a : 1, sy = m ? m.d : 1, tx = m ? m.e : 0, ty = m ? m.f : 0;
+      /* 换算成未受聚焦态 transform 影响的布局盒，保证放大后不越出视口 */
+      const bw = r.width / sx, bh = r.height / sy;
+      const bLeft = r.left + (r.width - bw) / 2 - tx;
+      const bTop = r.top + (r.height - bh) / 2 - ty;
       const vw = window.innerWidth, vh = window.innerHeight;
       const navBottom = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-      const sw = r.width * ZOOM, sh = r.height * ZOOM;
-      const left = sw >= vw ? 0 : Math.max(0, Math.min(r.left + r.width / 2 - sw / 2, vw - sw));
-      const top = sh >= vh - navBottom ? navBottom : Math.max(navBottom, Math.min(r.top + r.height / 2 - sh / 2, vh - sh));
-      const ox = Math.max(0, Math.min(1, (r.left - left) / (r.width * (ZOOM - 1))));
-      const oy = Math.max(0, Math.min(1, (r.top - top) / (r.height * (ZOOM - 1))));
+      const sw = bw * ZOOM, sh = bh * ZOOM;
+      const left = sw >= vw ? 0 : Math.max(0, Math.min(bLeft + bw / 2 - sw / 2, vw - sw));
+      const top = sh >= vh - navBottom ? navBottom : Math.max(navBottom, Math.min(bTop + bh / 2 - sh / 2, vh - sh));
+      const ox = Math.max(0, Math.min(1, (bLeft - left) / (bw * (ZOOM - 1))));
+      const oy = Math.max(0, Math.min(1, (bTop - top) / (bh * (ZOOM - 1))));
       tile.style.transformOrigin = (ox * 100).toFixed(2) + '% ' + (oy * 100).toFixed(2) + '%';
       tile.classList.remove('focusing');
       tile.classList.remove('ringing');
