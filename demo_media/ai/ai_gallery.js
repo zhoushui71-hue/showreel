@@ -1,6 +1,6 @@
 /* 自动生成：tools\sync_ai_library.ps1 写入，请勿手改。
    来源：AIPic（图片 16 张）+ AIVideo（视频 6 个）；每个源文件对应一条，alt = 源文件名，source = 来源目录/文件名。
-   规格：图片 WebP 长边 1920 / 质量 82；视频 H.264 1280x720 CRF 27 / maxrate 1500k + AAC 96k / faststart；封面取片长 12% 一帧。
+   规格：水滴主片保留 H.264 原视频流，AAC 128k，封面质量 95；其余图片 WebP 长边 1920 / 质量 82，视频 H.264 1280x720 CRF 27 / maxrate 1500k + AAC 96k / faststart。
    排布：视频在最前；图片按文件名排序；横版(2 列)按行均分（每行最多 4 个）、竖/方版(1 列)均衡补入，每行最多 9 列，共 5 行（桌面 9 列 / 手机 6 列自动折行）。
    同步：负责人说「同步03内容」→ 运行本脚本 → 打开作品集核对 → tools\build-web.ps1 */
 window.AI_GALLERY = [
@@ -9,7 +9,7 @@ window.AI_GALLERY = [
   { type:'video', src:'demo_media/ai/ai_b24ce980c8.mp4', poster:'demo_media/ai/ai_b24ce980c8_cover.webp', w:1280, h:720, alt:'女子回眸_Seedance2.6Flash', source:'AIVideo/女子回眸_Seedance2.6Flash.mp4' },
   { type:'image', src:'demo_media/ai/ai_6e32b2af17.webp', w:1024, h:1024, alt:'人像｜红嫁衣执团扇_举扇', source:'AIPic/人像｜红嫁衣执团扇_举扇.png' },
   { type:'image', src:'demo_media/ai/ai_47ea374c12.webp', w:1024, h:1024, alt:'人像｜红嫁衣执团扇_坐姿', source:'AIPic/人像｜红嫁衣执团扇_坐姿.png' },
-  { type:'video', src:'demo_media/ai/ai_c2cc467b02.mp4', poster:'demo_media/ai/ai_c2cc467b02_cover.webp', w:1280, h:720, alt:'水滴_HappywanPrime', source:'AIVideo/水滴_HappywanPrime.mp4' },
+  { type:'video', src:'demo_media/ai/ai_c2cc467b02.mp4', poster:'demo_media/ai/ai_c2cc467b02_cover.webp', w:1920, h:1080, alt:'水滴_HappywanPrime', source:'AIVideo/水滴_HappywanPrime.mp4' },
   { type:'video', src:'demo_media/ai/ai_e256b81ee1.mp4', poster:'demo_media/ai/ai_e256b81ee1_cover.webp', w:1280, h:720, alt:'小猫_happywan-prime', source:'AIVideo/小猫_happywan-prime.mp4' },
   { type:'video', src:'demo_media/ai/ai_d425a3d383.mp4', poster:'demo_media/ai/ai_d425a3d383_cover.webp', w:1280, h:720, alt:'长桥打戏_Kling4.5Preview', source:'AIVideo/长桥打戏_Kling4.5Preview.mp4' },
   { type:'image', src:'demo_media/ai/ai_6c99ffcf8d.webp', w:1280, h:1920, alt:'素材｜男主·今生（银甲）', source:'AIPic/素材｜男主·今生（银甲）.png' },
