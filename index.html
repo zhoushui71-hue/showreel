@@ -68,25 +68,6 @@
   .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
     radial-gradient(ellipse 58% 52% at 50% 50%,rgba(5,6,10,.95) 0%,rgba(5,6,10,.74) 40%,rgba(5,6,10,.18) 66%,transparent 80%),
     linear-gradient(180deg,rgba(5,6,10,.82) 0%,rgba(5,6,10,.08) 9%,transparent 20%,transparent 78%,rgba(5,6,10,.12) 88%,var(--bg) 100%)}
-  /* 背景点缀：粒子 / 十字 / 菱形 / 点阵 */
-  .deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .deco i{position:absolute;display:block}
-  .deco .dot{border-radius:50%;background:rgba(255,255,255,.92);
-    box-shadow:0 0 8px rgba(255,47,120,.95),0 0 20px rgba(255,47,120,.45);
-    animation:floatUp var(--t,16s) linear infinite;animation-delay:var(--dl,0s)}
-  @keyframes floatUp{0%{opacity:0;transform:translateY(26px)}14%{opacity:1}78%{opacity:.5}100%{opacity:0;transform:translateY(-180px)}}
-  .deco .cross{opacity:.65;animation:blink var(--t,4s) ease-in-out infinite}
-  .deco .cross::before,.deco .cross::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
-  .deco .cross::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%)}
-  .deco .cross::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%)}
-  .deco .dia{border:1px solid rgba(125,211,252,.45);animation:spinSlow var(--t,26s) linear infinite}
-  @keyframes spinSlow{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
-  .deco::before,.deco::after{content:"";position:absolute;width:520px;height:360px;opacity:.7;
-    background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1px);background-size:15px 15px;
-    -webkit-mask-image:radial-gradient(closest-side,#000,transparent);
-    mask-image:radial-gradient(closest-side,#000,transparent)}
-  .deco::before{left:-130px;bottom:-80px}
-  .deco::after{right:-130px;top:-80px}
   .hero-grid{position:absolute;inset:0;z-index:1;pointer-events:none;background:
     linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/84px 84px,
     linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/84px 84px;
@@ -163,9 +144,6 @@
     background:repeating-linear-gradient(90deg,#9aa4b6 0 1px,transparent 1px 3px,#9aa4b6 3px 5px,transparent 5px 6px,#9aa4b6 6px 9px,transparent 9px 11px)}
 
   /* 赛博朋克环境层 */
-  .torch{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;z-index:1;pointer-events:none;
-    border-radius:50%;mix-blend-mode:screen;opacity:.95;will-change:transform;
-    background:radial-gradient(circle at 50% 50%,rgba(255,47,120,.18),rgba(125,211,252,.07) 38%,transparent 64%)}
   .crt{position:absolute;left:0;right:0;top:0;height:calc(100% + 6px);z-index:2;pointer-events:none;opacity:.5;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);
     animation:crtShift 1.9s linear infinite}
@@ -403,7 +381,10 @@
   .ai-tile-portrait > img{object-fit:cover;object-position:center top;background:#0b0e15}
   .ai-tile-square > img{object-fit:cover;object-position:center;background:#0b0e15}
   .ai-tile-contain > img{object-fit:contain;background:#05060a}
-  .ai-tile > img{transition:filter .35s}
+  .ai-tile > img{transition:filter .35s,transform .25s ease-out}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){
+    .ai-tile.zoomed:not(.ai-tile-video) > img{transform:var(--photo-pose,none)}
+  }
   .ai-tile:hover > img{filter:brightness(1.08) saturate(1.03)}
   .ai-tile::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(5,6,10,.5) 0%,rgba(5,6,10,0) 22%,rgba(5,6,10,0) 72%,rgba(5,6,10,.6) 100%)}
@@ -750,7 +731,7 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .no-anim .reveal{opacity:1;transform:none;transition:none}
-  .no-anim .dot,.no-anim .deco i{animation:none}
+  .no-anim .dot{animation:none}
   .no-anim .crt,.no-anim .wm,.no-anim .bm-c,.no-anim .yr,.no-anim .bm-stage::after,.no-anim .bm-sub::after,
   .no-anim body::after,.no-anim .beam,.no-anim .idx::before{animation:none}
   .no-anim .crt{opacity:0}
@@ -916,7 +897,7 @@
   .reel-bumper .ro-thanks em { color:#fff !important; }
   .reel-bumper .ro-thanks img{display:block;width:min(820px,88%);height:auto;margin:0 auto}
 /* ===== 2026-11-19 去背景：隐藏所有装饰层（保留内容：导航/文案/字标/统计/按钮/联系方式） ===== */
-  .deco, .hero-grid, .crt, .hud-vert, .frame, .torch, .beam,
+  .hero-grid, .crt, .hud-vert, .frame, .beam,
   body::before, body::after,
   .bm-hud, .bm-c, .yr, .barcode { display:none !important; }
   /* 字标下方光条：2026-12-08 按负责人要求恢复（静态分隔线仍是 ::before） */
@@ -935,8 +916,11 @@
   .reel-bumper .ro-thanks{display:inline-block;width:min(820px,88%);margin:0 auto;position:relative;text-align:center}
   .reel-bumper .ro-thanks img{display:block;width:100%;height:auto;margin:0 auto}
   .ty-draw{position:absolute;inset:0}
-  /* ===== 首屏背景动态元素（参考《边缘行者》月球壁纸，2026-11-20） ===== */
-  .bgfx{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.92}
+  /* 各章的粒子随内容滚动，在上下边界淡出。 */
+  body{isolation:isolate}
+  .bgfx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+    mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+  .hero .bgfx{background:radial-gradient(ellipse at 50% 44%,#121522,#080910 45%,transparent 75%)}
 
   /* 导航、片头和各章共用同一条版心。 */
   :root{--page-width:1180px;--nav-height:60px;--gutter:clamp(18px,4vw,56px)}
@@ -949,8 +933,7 @@
   .nav-a::after,.nav-in .logo::after{bottom:0;height:2px}
   .nav-a.active::after,.logo.active::after{box-shadow:0 0 14px #ff3d6b80}
   .hero{--rail:clamp(106px,15svh,174px);min-height:100svh;
-    padding:calc(var(--nav-height) + var(--rail) + 22px) var(--gutter) calc(var(--rail) + 22px);
-    background:radial-gradient(ellipse at 50% 44%,#121522 0%,#080910 45%,var(--bg) 75%)}
+    padding:calc(var(--nav-height) + var(--rail) + 22px) var(--gutter) calc(var(--rail) + 22px)}
   .strip{height:var(--rail)}
   .strip.top{top:var(--nav-height)}
   .strip .poster{opacity:.78;transition:opacity .25s,transform .35s}
@@ -980,7 +963,10 @@
   .pc-track{height:30px}
   .ai-tile{border-radius:4px}
   .ai-tile:focus-visible{z-index:4}
-  .ai-tile:not(.ai-tile-video){cursor:zoom-in}
+  .ai-tile:not(.ai-tile-video){cursor:default}
+  /* 内容保护：媒体不可拖拽/选中/长按呼出菜单（前端限制，不能阻止开发者工具或抓包下载）。 */
+  img,video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  @media(hover:none){.ai-library-section .sec-head h2 small .ai-hint{display:none}}
   .exp-item{padding-block:26px}
   .exp-when .w-dur{height:26px;font-size:10px}
   .exp-when .w-start{opacity:1;font-size:12px}
@@ -994,12 +980,6 @@
   .note2{color:var(--mute);font-size:11px}
   .to-top{flex:none;font:12px var(--mono);color:var(--sub);padding:9px 0}
   .to-top:hover{color:var(--red)}
-  #aiPreview{margin:auto;padding:0;border:0;background:transparent;color:white;max-width:96vw;max-height:96dvh}
-  #aiPreview::backdrop{background:#020309ed}
-  #aiPreview img{max-width:96vw;max-height:96dvh;object-fit:contain}
-  #aiPreview button{position:absolute;right:6px;top:6px;border:1px solid #ffffff4d;background:#05060adb;color:white;
-    border-radius:50%;width:42px;height:42px;font:24px/1 var(--mono);cursor:pointer}
-  html:has(#aiPreview[open]){overflow:hidden}
   @media(max-height:500px) and (orientation:landscape){
     .showreel-section .player:not(:fullscreen){width:min(100%,(100svh - 68px) * 16 / 9)}
   }
@@ -1046,7 +1026,6 @@
 <body>
 
 <div class="beam" aria-hidden="true"></div>
-<div class="deco" id="deco" aria-hidden="true"><i class="dot" style="left: 98.93%; top: 76.58%; width: 2.7px; height: 2.7px; --t: 15.0s; --dl: -4.8s;"></i><i class="dot" style="left: 28.52%; top: 70.18%; width: 3.2px; height: 3.2px; --t: 16.1s; --dl: -9.2s;"></i><i class="dot" style="left: 80.85%; top: 73.24%; width: 3.4px; height: 3.4px; --t: 18.7s; --dl: -5.5s;"></i><i class="dot" style="left: 51.07%; top: 76.94%; width: 2.4px; height: 2.4px; --t: 23.7s; --dl: -3.1s;"></i><i class="dot" style="left: 53.05%; top: 34.48%; width: 2.5px; height: 2.5px; --t: 25.5s; --dl: -23.7s;"></i><i class="dot" style="left: 4.37%; top: 90.99%; width: 2.5px; height: 2.5px; --t: 25.7s; --dl: -20.8s;"></i><i class="dot" style="left: 61.04%; top: 71.99%; width: 1.9px; height: 1.9px; --t: 24.4s; --dl: -5.8s;"></i><i class="dot" style="left: 51.21%; top: 35.74%; width: 3px; height: 3px; --t: 18.9s; --dl: -2.2s;"></i><i class="dot" style="left: 37.72%; top: 11.42%; width: 3.1px; height: 3.1px; --t: 22.1s; --dl: -11.2s;"></i><i class="dot" style="left: 39.82%; top: 16.73%; width: 3.4px; height: 3.4px; --t: 18.9s; --dl: -19.3s;"></i><i class="dot" style="left: 27.44%; top: 64.22%; width: 2.1px; height: 2.1px; --t: 20.2s; --dl: -8.2s;"></i><i class="dot" style="left: 67.37%; top: 46.39%; width: 1.8px; height: 1.8px; --t: 14.1s; --dl: -16.4s;"></i><i class="dot" style="left: 38.15%; top: 76.57%; width: 2.6px; height: 2.6px; --t: 19.1s; --dl: -7.7s;"></i><i class="dot" style="left: 93.52%; top: 44.62%; width: 2.4px; height: 2.4px; --t: 20.4s; --dl: -8.3s;"></i><i class="dot" style="left: 46.91%; top: 63.93%; width: 1.5px; height: 1.5px; --t: 18.9s; --dl: -19.3s;"></i><i class="dot" style="left: 17.52%; top: 29.29%; width: 2.2px; height: 2.2px; --t: 19.7s; --dl: -8.5s;"></i><i class="dot" style="left: 4.13%; top: 32.24%; width: 3.3px; height: 3.3px; --t: 21.5s; --dl: -6.0s;"></i><i class="dot" style="left: 7.78%; top: 47.65%; width: 2.1px; height: 2.1px; --t: 13.3s; --dl: -0.7s;"></i><i class="dot" style="left: 23.42%; top: 58.83%; width: 3.1px; height: 3.1px; --t: 19.3s; --dl: -2.2s;"></i><i class="dot" style="left: 5.72%; top: 21.16%; width: 3.6px; height: 3.6px; --t: 21.9s; --dl: -5.9s;"></i><i class="dot" style="left: 67.78%; top: 34.36%; width: 2.6px; height: 2.6px; --t: 22.9s; --dl: -19.8s;"></i><i class="dot" style="left: 10.67%; top: 79.61%; width: 3px; height: 3px; --t: 21.1s; --dl: -0.5s;"></i><i class="dot" style="left: 95.72%; top: 9.45%; width: 2.1px; height: 2.1px; --t: 22.9s; --dl: -2.4s;"></i><i class="dot" style="left: 82.81%; top: 48.59%; width: 3px; height: 3px; --t: 18.4s; --dl: -11.8s;"></i><i class="dot" style="left: 49.05%; top: 29.33%; width: 2.5px; height: 2.5px; --t: 21.1s; --dl: -13.6s;"></i><i class="dot" style="left: 16.53%; top: 85.74%; width: 3.6px; height: 3.6px; --t: 18.8s; --dl: -10.4s;"></i><i class="cross" style="left: 70.59%; top: 57.87%; width: 5px; height: 5px; --t: 5.5s; animation-delay: -1.2s;"></i><i class="cross" style="left: 52.82%; top: 74.7%; width: 11px; height: 11px; --t: 5.1s; animation-delay: -3.9s;"></i><i class="cross" style="left: 21.23%; top: 67.67%; width: 7px; height: 7px; --t: 5.2s; animation-delay: -2.7s;"></i><i class="cross" style="left: 42%; top: 10.23%; width: 6px; height: 6px; --t: 5.5s; animation-delay: -1.9s;"></i><i class="cross" style="left: 26.57%; top: 40.61%; width: 12px; height: 12px; --t: 3.8s; animation-delay: -2.9s;"></i><i class="cross" style="left: 37.67%; top: 59.32%; width: 8px; height: 8px; --t: 4.0s; animation-delay: -2.9s;"></i><i class="cross" style="left: 59.28%; top: 39.26%; width: 11px; height: 11px; --t: 7.0s; animation-delay: -3s;"></i><i class="cross" style="left: 29.31%; top: 23.69%; width: 10px; height: 10px; --t: 5.9s; animation-delay: -3.1s;"></i><i class="cross" style="left: 71.22%; top: 35.23%; width: 10px; height: 10px; --t: 3.8s; animation-delay: -3.7s;"></i><i class="dia" style="left: 78.12%; top: 27.08%; width: 15px; height: 15px; --t: 35.6s;"></i><i class="dia" style="left: 22.53%; top: 68.02%; width: 15px; height: 15px; --t: 33.0s;"></i><i class="dia" style="left: 36.85%; top: 67.73%; width: 15px; height: 15px; --t: 34.1s;"></i></div>
 
 <nav id="nav" aria-label="作品集导航">
   <div class="nav-in">
@@ -1098,7 +1077,6 @@
       <span class="pcap"><b>流浪地球3</b><i>电影 · 2027</i></span></a><a class="poster" href="demo_media/hero/oncehuman.jpg" target="_blank" rel="noopener" data-k="oncehuman" data-name="七日世界 · 雪国人生" aria-label="七日世界 · 雪国人生" style="width: 60.14px;"><img src="demo_media/hero/oncehuman.jpg" alt="七日世界 · 雪国人生" loading="eager" decoding="async">
       <span class="pcap"><b>七日世界 · 雪国人生</b><i>CG</i></span></a><a class="poster" href="demo_media/hero/chunhuayan.jpg" target="_blank" rel="noopener" data-k="chunhuayan" data-name="春花焰" aria-label="春花焰" style="width: 67.65px;"><img src="demo_media/hero/chunhuayan.jpg" alt="春花焰" loading="eager" decoding="async">
       <span class="pcap"><b>春花焰</b><i>剧集 · 2024</i></span></a></div></div></div>
-  <div class="torch" aria-hidden="true" style="transform: translate3d(669px, 1213px, 0px);"></div>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="crt" aria-hidden="true"></div>
   <div class="hud-vert left" aria-hidden="true">SIGNAL.ONLINE <b>///</b> RENDER.4K <b>///</b> HOU 18.5 <b>///</b> VEX.PY</div>
@@ -1234,10 +1212,6 @@
       </div>
     </div>
     <div class="ai-wall" id="aiWall"></div>
-    <dialog id="aiPreview" aria-label="查看原图">
-      <img alt="">
-      <button type="button" aria-label="关闭大图">×</button>
-    </dialog>
   </div>
 </section>
 
@@ -1435,16 +1409,12 @@ const ICONS = {
   const cardW = k => stripH() * (ASPECT.get(k) || 0.7);
 
   const makeCard = w => {
-    const a = document.createElement('a');
+    const a = document.createElement('div');
     a.className = 'poster';
     a.style.width = cardW(w.k).toFixed(2) + 'px';
-    a.href = w.url || `demo_media/hero/${w.k}.jpg`;
-    a.target = '_blank';
-    a.rel = 'noopener';
     a.dataset.k = w.k;
     a.dataset.name = w.n;
-    a.setAttribute('aria-label', w.n);
-    a.innerHTML = `<img src="demo_media/hero/${w.k}.jpg" alt="${esc(w.n)}" loading="eager" decoding="async">
+    a.innerHTML = `<img src="demo_media/hero/${w.k}.jpg" alt="${esc(w.n)}" loading="eager" decoding="async" draggable="false">
       <span class="pcap"><b>${esc(w.n)}</b><i>${esc(w.t)}</i></span>`;
     return a;
   };
@@ -1482,11 +1452,10 @@ const ICONS = {
     card.style.width = cardW(w.k).toFixed(2) + 'px';   // 先定宽，再入场
     card.dataset.k = w.k;
     card.dataset.name = w.n;
-    card.setAttribute('aria-label', w.n);
-    card.href = w.url || `demo_media/hero/${w.k}.jpg`;
     const im = card.querySelector('img');
     im.src = `demo_media/hero/${w.k}.jpg`;
     im.alt = w.n;
+    im.draggable = false;
     card.querySelector('.pcap b').textContent = w.n;
     card.querySelector('.pcap i').textContent = w.t;
   };
@@ -2334,34 +2303,50 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
     sync();
     videos.push(v);
   }
-  /* 悬停光迹淡出后放大，拖动期间固定布局。 */
+  /* 只保留鼠标悬停放大；触屏不提供点击全屏/原图查看。光迹淡出后放大，拖动期间固定布局。 */
   const canHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
-  // 触屏和键盘用户可打开完整画幅，保留鼠标悬停的快速预览。
-  const preview = document.getElementById('aiPreview');
-  if (!canHover) document.querySelector('.ai-hint').textContent = '轻点图片放大查看';
-  preview.addEventListener('click', () => preview.close());
-  imgTiles.forEach(tile => {
-    const img = tile.querySelector('img');
-    tile.tabIndex = 0;
-    tile.setAttribute('role', 'button');
-    tile.setAttribute('aria-label', '放大查看：' + img.alt);
-    tile.setAttribute('aria-haspopup','dialog');
-    const openImage = () => {
-      const full = preview.querySelector('img');
-      full.src = img.src;
-      full.alt = img.alt;
-      preview.showModal();
-    };
-    tile.addEventListener('click', openImage);
-    tile.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (!e.repeat) openImage();
+  const stillPhotos = matchMedia('(prefers-reduced-motion: reduce)');
+  function bindPhotoParallax(tile){
+    const image = tile.querySelector(':scope > img');
+    if (!image || tile.classList.contains('ai-tile-video')) return;
+    const contain = tile.classList.contains('ai-tile-contain');
+    const portrait = tile.classList.contains('ai-tile-portrait');
+    let x, y, ready = false, frame = 0;
+    function reset(){
+      ready = false;
+      x = y = undefined;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      image.style.removeProperty('--photo-pose');
+    }
+    function render(){
+      frame = 0;
+      if (!ready || x===undefined || stillPhotos.matches || !tile.classList.contains('zoomed')) return;
+      // 以静止的外框为参照，只有照片运动，角标、水印和悬停区域保持原位。
+      const r = tile.getBoundingClientRect();
+      const axis = n => Math.max(-1,Math.min(1,n*2-1));
+      const u = axis((x-r.left)/r.width), v = axis((y-r.top)/r.height);
+      const dx = -u*1.65, dy = -v*1.65+(portrait && !contain ? 1 : 0);
+      // 签名图留出活动空间以保留全图，其他照片略放大以覆盖边缘。
+      const depth = Math.max(image.clientWidth,image.clientHeight)*3;
+      image.style.setProperty('--photo-pose',`perspective(${depth}px) translate3d(${dx}%,${dy}%,0) rotateX(${-v*2}deg) rotateY(${u*2.6}deg) scale(${contain ? .94 : 1.08})`);
+    }
+    tile.addEventListener('pointermove', e => {
+      if (e.pointerType==='touch' || stillPhotos.matches) return;
+      x=e.clientX; y=e.clientY;
+      if (ready && !frame) frame=requestAnimationFrame(render);
+    },{passive:true});
+    tile.addEventListener('transitionend', e => {
+      if (e.target!==tile || e.propertyName!=='transform' || !tile.classList.contains('zoomed')) return;
+      ready=true;
+      render();
     });
-  });
+    tile.addEventListener('mouseleave',reset);
+    tile.addEventListener('pointercancel',reset);
+  }
   function bindTileHover(tile){
     if (!canHover) return;
+    bindPhotoParallax(tile);
     /* 缩放按未缩放前的窗格面积定目标大小（不再按统一倍数）：
        目标放大面积 = clamp(原面积 × 8, 300000, 575000) px²，保持原比例 → 倍数 = sqrt(目标面积 / 原面积)。
        大格封顶 57.5 万 px²（585×333 水滴主视觉 → ≈1006×572，与上一版主视觉一致）；
@@ -2433,116 +2418,272 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
 })();
 /* ---------- 工具和 HDA（区块已下线，代码保留但不再渲染） ---------- */
 
-/* ---------- 首屏背景：向镜头冲刺的小光点（近景虚焦） ---------- */
+/* ---------- 冲镜粒子：沿用首版的焦距、景深范围和短线曝光 ---------- */
 (function initBgFX(){
-  if (document.body.classList.contains('no-anim') || Q.has('noanim')) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var hero = document.querySelector('.hero');
-  if (!hero) return;
-  var cv = document.createElement('canvas');
-  cv.className = 'bgfx';
-  cv.setAttribute('aria-hidden', 'true');
-  hero.insertBefore(cv, hero.firstChild);
-  var ctx = cv.getContext('2d');
-  var W = 0, H = 0, DPR = 1, FOCAL = 520, TAU = Math.PI * 2;
-  var dots = [];
-  var zone = { cx: 0, cy: 0, rx: 0, ry: 0 };
-  var running = true, last = 0, t0 = performance.now();
-  function rand(a, b){ return a + Math.random() * (b - a); }
+  if (Q.has('noanim') || document.body.classList.contains('no-anim')) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const chapters = [
+    {id:'top',        speed:1,   opacity:1,   focus:.48},
+    {id:'showreel',   speed:.76, opacity:.75, focus:.56},
+    {id:'ai-library', speed:.65, opacity:.68, focus:.38},
+    {id:'experience', speed:.48, opacity:.52, focus:.45}
+  ];
+  for (const chapter of chapters) {
+    const section = document.getElementById(chapter.id);
+    if (section) initParticles(section,chapter,motion);
+  }
+})();
 
-  function measureZone(){
-    var hr = hero.getBoundingClientRect();
-    var bm = document.querySelector('.bm');
-    if (!bm) return;
-    var r = bm.getBoundingClientRect();
-    zone.cx = r.left - hr.left + r.width / 2;
-    zone.cy = r.top - hr.top + r.height / 2;
-    zone.rx = r.width * .60 + 20;
-    zone.ry = r.height * .85 + 20;
+function initParticles(section,chapter,motion){
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.className = 'bgfx';
+  canvas.setAttribute('aria-hidden','true');
+  section.append(canvas);
+
+  const hero = chapter.id==='top';
+  const particles = [], focal = 520;
+  // 少量近景特征点：依次穿过焦平面，避免整屏同时出现标记。
+  const phase = chapter.focus*13;
+  let travel = 0;
+  const rand = (a,b) => a+Math.random()*(b-a);
+  let width, height, visible = false, frame, last = 0, time = 0;
+  let aimX = 0, aimY = 0, panX = 0, panY = 0, cue = -Infinity;
+  const logoStage = hero && section.querySelector('.bm-stage');
+  let scrollDepth = 0, lastPose = '';
+  function readScroll(){
+    if (!logoStage || !visible || motion.matches || !height) return;
+    scrollDepth = Math.min(1,Math.max(0,-section.getBoundingClientRect().top/(height*.55)));
   }
-  function resize(){
-    var r = hero.getBoundingClientRect();
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    measureZone();
-    seed();
+  function updateLogo(){
+    // 整组字标向指针靠近，背景粒子反向移动。触屏只跟随滚动。
+    const x = panX/.037, y = panY/.0425;
+    const scale = Math.min(1,width/1100);
+    const transform = !x && !y && !scrollDepth ? '' :
+      `perspective(1250px) translate3d(${(x*16*scale).toFixed(2)}px,${(y*8*scale+scrollDepth*10).toFixed(2)}px,0) `+
+      `rotateX(${(-y*4+scrollDepth*2).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+    if (lastPose!==transform) {
+      logoStage.style.transform = transform;
+      lastPose = transform;
+    }
   }
-  function spawn(d, far){
-    d.z = far ? rand(1400, 3000) : rand(180, 3000);
-    d.x = rand(-1, 1) * W * 1.3;
-    d.y = rand(-1, 1) * H * 1.15;
-    d.vx = rand(-40, 40);
-    d.vy = rand(-30, 30);
-    d.vz = rand(150, 410);                    // 冲镜速度
-    d.base = rand(2.6, 9);
-    d.a = rand(.3, 1);
-    d.pink = Math.random() < .55;
-    d.flick = rand(0, TAU);
+  if (hero) {
+    const resetAim = () => { aimX = aimY = 0; };
+    window.addEventListener('scroll',readScroll,{passive:true});
+    window.addEventListener('blur',resetAim);
+    section.addEventListener('pointermove', e => {
+      if (e.pointerType!=='mouse' || motion.matches || !width || !height) return;
+      const rect = section.getBoundingClientRect();
+      aimX = ((e.clientX-rect.left)/width-.5)*.074;
+      aimY = ((e.clientY-rect.top)/height-.5)*.085;
+    },{passive:true});
+    section.addEventListener('pointerleave',resetAim);
+    section.addEventListener('signature-finish', () => {
+      if (!motion.matches && !document.hidden) cue = performance.now();
+    });
   }
-  function seed(){
-    dots = [];
-    var n = Math.round(W * H / 22000);
-    for (var i = 0; i < n; i++) { var d = {}; spawn(d, false); if (i < 3) d.z = rand(190, 360); dots.push(d); }
-  }
-  function zoneFactor(px, py, size){
-    if (!zone.rx || !zone.ry) return 1;
-    var dx = (px - zone.cx) / zone.rx, dy = (py - zone.cy) / zone.ry;
-    var q = dx * dx + dy * dy;
-    if (q >= 1) return 1;
-    return size > 16 ? 0 : Math.min(1, q * 1.8) * .55;
-  }
-  function frame(now){
-    if (!running) return;
-    var dt = Math.min(48, now - last) / 1000; last = now;
-    var t = now - t0;
-    var camX = Math.sin(t * .00006) * W * .18;
-    var camY = Math.cos(t * .000048) * H * .12;
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i];
-      d.z -= d.vz * dt; d.x += d.vx * dt; d.y += d.vy * dt;
-      if (d.z < 60) { spawn(d, true); continue; }
-      var k = FOCAL / d.z;
-      var px = W * .5 + (d.x - camX) * k, py = H * .48 + (d.y - camY) * k;
-      var size = d.base * k;
-      var zf = zoneFactor(px, py, size);
-      if (zf <= 0) continue;
-      var blur = Math.max(0, (320 - d.z) / 320) * 20;
-      var nearF = d.z < 130 ? Math.max(0, d.z / 130) : 1;
-      var farF = Math.min(1, Math.max(.08, (2900 - d.z) / 1100));
-      var alpha = d.a * nearF * farF * (.85 + .15 * Math.sin(t * .006 + d.flick));
-      // 拖尾：沿径向画一小段，强化冲击感
-      var k2 = FOCAL / (d.z + d.vz * 0.025);
-      var tx = W * .5 + (d.x - camX) * k2, ty = H * .48 + (d.y - camY) * k2;
+  function drawTrackers(cx,cy,push){
+    const compact = width<760;
+    const count = compact ? 3 : hero ? 7 : 5;
+    const gutter = Math.max(0,(width-1180)/2);
+    const inset = hero ? Math.min(width*.31,570) : Math.max(gutter,width*.115);
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (let i=0;i<count;i++) {
+      const progress = travel/6.4 + i/count + phase;
+      const cycle = Math.floor(progress), t = progress-cycle;
+      // 每个位置四轮保留两轮，左右错开，角标和反光各保留一次。
+      if ((cycle+i)%4>=2) continue;
+      const side = i%2 ? 1 : -1;
+      const kind = (cycle+Math.floor(i/2))%2;
+      // 近处加速，左右各自交替经过上、中、下部，每轮落点略有偏移。
+      const k = .52/(1-.55*t);
+      const lane = ((Math.floor(i/2)+cycle*2)%5+.5)/5;
+      const drift = Math.sin(phase+i*17+cycle*5)*.065;
+      const x = cx + side*(cx-inset*(1.25-k)*1.48) - panX*width*k;
+      const y = cy + (lane-.5+drift)*height*k*(hero ? .85 : 1.35) - panY*height*k;
+      const edge = Math.min(x,width-x);
+      if (edge<0 || y<0 || y>height) continue;
+      const focus = Math.sin(Math.PI*t)**3;
+      const alpha = chapter.opacity*Math.min(1,edge/18)*Math.sin(Math.PI*t)*(compact ? .7 : 1);
+      const r = (compact ? 5 : 8)+(1-focus)*6;
       ctx.save();
-      if (blur > .3 && size > 3.5) ctx.filter = 'blur(' + blur.toFixed(1) + 'px)';
-      ctx.globalAlpha = Math.min(1, alpha) * zf;
-      ctx.strokeStyle = d.pink ? 'rgba(255,120,185,.9)' : 'rgba(225,240,255,.9)';
-      ctx.lineCap = 'butt';
-      ctx.lineWidth = Math.max(1.1, size * .9);
-      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
-      // 去掉圆头圆点：只用 butt 端点的短线段表示
+      ctx.translate(x,y);
+      ctx.globalAlpha = alpha*(.7+push*.25);
+      ctx.fillStyle = '#fff6ed';
+      ctx.fillRect(-1.15,-1.15,2.3,2.3);
+      ctx.globalAlpha = alpha*focus*.77;
+      ctx.strokeStyle = '#ff5079';
+      ctx.beginPath();
+      if (kind===0) {
+        // 对角取景框，靠近焦点时收紧。
+        for (const s of [-1,1]) {
+          ctx.moveTo(s*r,s*r*.32);
+          ctx.lineTo(s*r,s*r);
+          ctx.lineTo(s*r*.32,s*r);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#d9e6ff';
+        ctx.fillRect(-3.5,-.5,7,1);
+        ctx.fillRect(-.5,-3.5,1,7);
+      } else {
+        // 短促的横向镜片反光；只在穿焦瞬间出现。
+        const reach = (compact ? 14 : 33)*focus*(1+push);
+        const flare = ctx.createLinearGradient(-reach,0,reach,0);
+        flare.addColorStop(0,'#ff386600');
+        flare.addColorStop(.4,'#ff527a');
+        flare.addColorStop(.5,'#fff');
+        flare.addColorStop(.6,'#b5d9ff');
+        flare.addColorStop(1,'#87baff00');
+        ctx.fillStyle = flare;
+        ctx.fillRect(-reach,-.55,reach*2,1.1);
+        ctx.fillRect(-.6,-4,1.2,8);
+        ctx.globalAlpha *= .12;
+        ctx.fillRect(-reach*.45,-2,reach*.9,4);
+      }
       ctx.restore();
     }
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
-    frameId = requestAnimationFrame(frame);
+    ctx.restore();
   }
-  resize();
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 200); });
-  if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(measureZone, 200); }).observe(document.querySelector('.bm') || hero);
-  let frameId = requestAnimationFrame(frame);
+  // 尾迹只取同一颗粒子过去的屏幕坐标，含推进、横向漂移和鼠标视差。
+  function drawTrail(p,x,y){
+    const trail = p.trail;
+    trail.push({x,y,time});
+    while (time-trail[0].time>.38 || Math.hypot(x-trail[0].x,y-trail[0].y)>150) trail.shift();
+    const tail = trail[0], dx = x-tail.x, dy = y-tail.y;
+    const length = Math.hypot(dx,dy);
+    if (length<10) return;
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1,(length-10)/12);
+    const light = ctx.createLinearGradient(tail.x,tail.y,x,y);
+    light.addColorStop(0,p.color+'00');
+    light.addColorStop(.58,p.color+'80');
+    light.addColorStop(.91,'#fff6fa');
+    light.addColorStop(1,p.color+'99');
+    ctx.fillStyle = light;
+    // 一笔画出双尖轮廓，最亮处稍退到尖端后方，避免圆头和叠加亮斑。
+    ctx.beginPath();
+    ctx.moveTo(tail.x,tail.y);
+    for (const side of [1,-1]) {
+      for (let j=1;j<trail.length-1;j++) {
+        const pt = trail[side===1 ? j : trail.length-1-j];
+        const u = Math.hypot(pt.x-tail.x,pt.y-tail.y)/length;
+        const radius = .72*Math.max(0,Math.min(u/.9,(1-u)/.1))*side;
+        ctx.lineTo(pt.x-dy/length*radius,pt.y+dx/length*radius);
+      }
+      if (side===1) ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  function spawn(p,initial){
+    if (p.trail) p.trail.length=0;
+    p.x = rand(-1.3,1.3);
+    p.y = rand(-1.15,1.15);
+    p.z = initial ? rand(180,3000) : rand(2600,3000);
+    p.vx = rand(-40,40);
+    p.vy = rand(-30,30);
+    p.vz = rand(150,410);
+    p.size = rand(2.6,9);
+    p.alpha = rand(.3,1);
+    p.phase = rand(0,Math.PI*2);
+    p.color = Math.random()<.55 ? '#ff78b9' : '#e1f0ff';
+    return p;
+  }
+  function resize(){
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.min(devicePixelRatio,1.5,Math.sqrt(3600000/(width*height)));
+    canvas.width = Math.round(width*scale);
+    canvas.height = Math.round(height*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
+    const count = Math.min(210,Math.max(32,Math.round(width*height/15700)));
+    while (particles.length<count) particles.push(spawn({},true));
+    particles.length = count;
+    const trailCount = Math.round(count*.03);
+    particles.forEach((p,i) => { p.trail = i<trailCount ? [] : null; });
+  }
+  function draw(now){
+    frame = requestAnimationFrame(draw);
+    if (!width || !height || now-last < 1000/(hero ? 60 : 30)-1) return;
+    const dt = Math.min(64,now-last)*.001;
+    time += dt;
+    last = now;
+    // 签名收笔时快速推进，约一秒内柔和减速。常驻的字标闪烁不触发推进。
+    const age = Math.max(0,now-cue);
+    const push = age<1300 ? (1-Math.exp(-age/50))*Math.exp(-age/320) : 0;
+    const speed = chapter.speed*(1+4.8*push);
+    travel += dt*speed;
+    const ease = 1-Math.exp(-dt*5);
+    panX += (aimX-panX)*ease;
+    panY += (aimY-panY)*ease;
+    if (logoStage) {
+      if (Math.abs(aimX-panX)<.00002) panX=aimX;
+      if (Math.abs(aimY-panY)<.00002) panY=aimY;
+      updateLogo();
+    }
+    const camX = Math.sin(time*.06)*.18+panX, camY = Math.cos(time*.048)*.12+panY;
+    const cx = width*.5, cy = height*chapter.focus;
+    ctx.clearRect(0,0,width,height);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of particles) {
+      p.z -= p.vz*dt*speed;
+      p.x += p.vx*dt*chapter.speed/width;
+      p.y += p.vy*dt*chapter.speed/height;
+      // 离开画面后直接从远处补入，避免推进后出现空档。
+      if (p.z<60) { spawn(p,false); continue; }
+      const k = focal/p.z;
+      const dx = (p.x-camX)*width*k, dy = (p.y-camY)*height*k;
+      const x = cx+dx, y = cy+dy;
+      if (x< -50 || x>width+50 || y< -50 || y>height+50) { spawn(p,false); continue; }
+      // 字标周围减淡，正文区主要在版心外保留动势。
+      const zone = hero ? (dx/Math.min(520,width*.42))**2+(dy/Math.min(225,height*.28))**2
+                        : (Math.abs(dx)/Math.min(615,width*.47))**4;
+      const center = Math.min(1,(hero ? .08 : .14)+zone);
+      const depth = Math.min(1,(3000-p.z)/1100,(p.z-60)/115);
+      const size = Math.min(18,p.size*k);
+      const blur = Math.max(0,(320-p.z)/320)*12;
+      ctx.globalAlpha = Math.min(1,p.alpha*chapter.opacity*center*depth*(.76+.14*Math.sin(time*6+p.phase)+push*.32));
+      if (p.trail) { drawTrail(p,x,y); continue; }
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = Math.max(1.1,size*.9);
+      if (blur>.3) ctx.filter = `blur(${blur.toFixed(1)}px)`;
+      // 由前一曝光位置投影到当前帧，越接近镜头，短线越长。
+      const previous = p.z/(p.z+p.vz*.025*speed);
+      ctx.beginPath();
+      ctx.moveTo(cx+dx*previous,cy+dy*previous);
+      ctx.lineTo(x,y);
+      ctx.stroke();
+      if (blur>.3) ctx.filter = 'none';
+    }
+    drawTrackers(cx,cy,push);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    canvas.hidden = motion.matches;
+    if (!visible || document.hidden || motion.matches) {
+      if (logoStage) {
+        aimX = aimY = panX = panY = scrollDepth = 0;
+        lastPose = logoStage.style.transform = '';
+      }
+      return;
+    }
+    resize();
+    readScroll();
+    last = performance.now();
+    frame = requestAnimationFrame(draw);
+  }
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  new ResizeObserver(sync).observe(section);
   new IntersectionObserver(([entry]) => {
-    running = entry.isIntersecting;
-    cancelAnimationFrame(frameId);
-    if (running) { last = 0; frameId = requestAnimationFrame(frame); }
-  }).observe(hero);
-})();
+    visible = entry.isIntersecting;
+    sync();
+  },{rootMargin:'100px 0px'}).observe(section);
+}
 /* ---------- 交互 ---------- */
 (function initNav(){
   const nav = $('#nav');
@@ -2563,52 +2704,6 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
   addEventListener('scroll', sync, { passive: true });
   addEventListener('resize', sync);
   sync();
-})();
-/* ---------- 背景点缀（粒子 / 十字 / 菱形） ---------- */
-(function deco(){
-  const box = document.getElementById('deco');
-  if (!box || Q.has('noanim')) return;
-  box.innerHTML = '';      // 清掉上次保存烘焙进来的点，避免每次加载翻倍
-  let s = 20261113;
-  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const add = (cls, css) => { const el = document.createElement('i'); el.className = cls; el.style.cssText = css; box.appendChild(el); };
-  for (let i = 0; i < 26; i++) {
-    const sz = (1.4 + rnd() * 2.2).toFixed(1);
-    add('dot', `left:${(rnd()*100).toFixed(2)}%;top:${(8+rnd()*84).toFixed(2)}%;width:${sz}px;height:${sz}px;` +
-      `--t:${(13+rnd()*13).toFixed(1)}s;--dl:${(-rnd()*24).toFixed(1)}s`);
-  }
-  for (let i = 0; i < 9; i++) {
-    const sz = 5 + Math.round(rnd() * 7);
-    add('cross', `left:${(rnd()*94+3).toFixed(2)}%;top:${(10+rnd()*76).toFixed(2)}%;width:${sz}px;height:${sz}px;` +
-      `--t:${(3+rnd()*4).toFixed(1)}s;animation-delay:${(-rnd()*4).toFixed(1)}s`);
-  }
-  for (let i = 0; i < 3; i++) {
-    const sz = 12 + Math.round(rnd() * 10);
-    add('dia', `left:${(6+rnd()*86).toFixed(2)}%;top:${(16+rnd()*62).toFixed(2)}%;width:${sz}px;height:${sz}px;` +
-      `--t:${(22+rnd()*16).toFixed(1)}s`);
-  }
-})();
-
-/* ---------- 首屏：鼠标辉光 ---------- */
-(function heroFX(){
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  // 指针辉光：让首屏的霓虹光跟着鼠标走（位移代替重绘渐变）
-  const torch = hero.querySelector('.torch');
-  const place = (x, y) => { if (torch) torch.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; };
-  let raf = 0, px = 0, py = 0;
-  const init = () => { const r = hero.getBoundingClientRect(); place(r.width * .5, r.height * .46); };
-  init();
-  addEventListener('resize', init, { passive: true });
-
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    px = e.clientX - r.left;
-    py = e.clientY - r.top;
-    if (raf) return;
-    raf = requestAnimationFrame(() => { place(px, py); raf = 0; });
-  }, { passive: true });
 })();
 
 (function initReveal(){
@@ -2634,30 +2729,22 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
   var totalMs = 1200;
 
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-  // 用 rect 计算覆盖层位置（缩放 / 断点 / 字体加载后都准确）
+  // 在舞台本地坐标中对齐，避免把视差透视重复应用到描边和色差层。
   /* logo_colored.png 里墨迹占整张图的比例（对 alpha 通道量出来的，换图要重测）。
      描边层只有对齐到这个内框，才会和最终图重合；对齐整张图会偏大一圈。 */
   var INK = INK_LOGO;
 
-  function fullBox(){
-    var r = logo.getBoundingClientRect();
-    var sr = stage.getBoundingClientRect();
+  function logoBox(x,y,w,h){
     return {
-      left: (r.left - sr.left) + 'px',
-      top: (r.top - sr.top) + 'px',
-      width: r.width + 'px',
-      height: r.height + 'px'
+      left: (logo.offsetLeft + logo.offsetWidth*x) + 'px',
+      top: (logo.offsetTop + logo.offsetHeight*y) + 'px',
+      width: logo.offsetWidth*w + 'px',
+      height: logo.offsetHeight*h + 'px'
     };
   }
+  function fullBox(){ return logoBox(0,0,1,1); }
   function overlayBox(){
-    var r = logo.getBoundingClientRect();
-    var sr = stage.getBoundingClientRect();
-    return {
-      left: (r.left - sr.left + r.width * INK.x) + 'px',
-      top: (r.top - sr.top + r.height * INK.y) + 'px',
-      width: (r.width * INK.w) + 'px',
-      height: (r.height * INK.h) + 'px'
-    };
+    return logoBox(INK.x,INK.y,INK.w,INK.h);
   }
   function place(){
     var b = overlayBox();
@@ -2791,6 +2878,7 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
     timers.push(setTimeout(function () {
       stage.classList.remove('wm-animating');
       stage.classList.add('wm-done', 'wm-glitch', 'wm-bloom');
+      stage.dispatchEvent(new Event('signature-finish',{bubbles:true}));
       fx.style.opacity = '0';
       timers.push(setTimeout(function () {
         stage.classList.remove('wm-glitch');
@@ -2850,6 +2938,23 @@ if (heroPlayBtn) heroPlayBtn.addEventListener('click', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   setTimeout(schedule, 400);
   setTimeout(schedule, 1200);
+})();
+/* 前端内容保护：屏蔽图片/视频的右键菜单、拖拽保存与 Ctrl+S/U（只能挡住普通用户，不能阻止开发者工具或网络抓包）。 */
+(function protectContent(){
+  const isMedia = e => e.target && e.target.closest && e.target.closest('img, video, .poster, .ai-tile, .player, .strip, .rphoto');
+  document.addEventListener('contextmenu', e => { if (isMedia(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (isMedia(e)) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = String(e.key || '').toLowerCase();
+    if (k === 's' || (e.shiftKey && k === 's') || k === 'u') e.preventDefault();
+  });
+  document.querySelectorAll('img').forEach(el => el.setAttribute('draggable', 'false'));
+  document.querySelectorAll('video').forEach(el => {
+    el.setAttribute('draggable', 'false');
+    el.setAttribute('controlslist', 'nodownload noremoteplayback');
+    el.disablePictureInPicture = true;
+  });
 })();</script>
 </body>
 </html>
