@@ -1461,8 +1461,8 @@ function bindPhotoParallax(tile){
     const u = axis((x-r.left)/r.width), v = axis((y-r.top)/r.height);
     const dx = -u*1.65, dy = -v*1.65+(portrait && !contain ? 1 : 0);
     // 签名图留出活动空间以保留全图，其他照片略放大以覆盖边缘。
-    const depth = Math.max(image.clientWidth,image.clientHeight)*3;
-    image.style.setProperty('--photo-pose',`perspective(${depth}px) translate3d(${dx}%,${dy}%,0) rotateX(${-v*2}deg) rotateY(${u*2.6}deg) scale(${contain ? .94 : 1.08})`);
+    // 不加 perspective()：外层 .ai-tile/.poster 已用 transform 放大，嵌套透视会让 Chromium 按放大前的布局尺寸栅格化 img，放大后发虚；去掉透视仍保留轻微 3D 倾斜。
+    image.style.setProperty('--photo-pose',`translate3d(${dx}%,${dy}%,0) rotateX(${-v*2}deg) rotateY(${u*2.6}deg) scale(${contain ? .94 : 1.08})`);
   }
   tile.addEventListener('pointermove', e => {
     if (e.pointerType==='touch' || stillPhotos.matches) return;
