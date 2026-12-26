@@ -43,7 +43,10 @@
   .strip{position:absolute;left:0;right:0;height:clamp(147px,10.1vw,209px);pointer-events:auto}
   /* 上面这条整条镜像：内部同样是“向左流”，视觉上就变成向右流（卡片再单张翻回来，图不会反） */
   .strip.top{top:56px;transform:scaleX(-1)}
-  .hero.zooming .strips{z-index:40}
+  /* 首屏滚出后，预览可越过章节边界。等量扩展遮幅并补偿下排位置，不移动轨道。 */
+  .hero.zooming{overflow-x:clip;overflow-y:visible}
+  .hero.zooming .strips{--preview-room:calc(2 * var(--rail));bottom:calc(-1 * var(--preview-room));z-index:40}
+  .hero.zooming .strip.bottom{bottom:var(--preview-room)}
   .strip.has-zoom{z-index:40}
   .strip.bottom{bottom:0}
   .track{display:flex;align-items:center;gap:clamp(12px,1.9vw,34px);height:100%;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
@@ -1486,7 +1489,10 @@ function fitPosterZoom(tile){
   const pad = 12, top = Math.max(0, $('#nav').getBoundingClientRect().bottom) + pad;
   const z = POSTER_ZOOM;
   const dx = Math.max(pad + w*z/2, Math.min(cx, vw - pad - w*z/2)) - cx;
-  const dy = Math.max(top + h*z/2, Math.min(cy, vh - pad - h*z/2)) - cy;
+  // 优先留在首屏内。首屏剩余高度不够时，让出导航栏并向下展开。
+  const heroBottom = tile.closest('.hero').getBoundingClientRect().bottom;
+  const bottom = Math.min(vh - pad, heroBottom - 7);
+  const dy = Math.max(top + h*z/2, Math.min(cy, bottom - h*z/2)) - cy;
   tile.style.setProperty('--zoom-x', `${mirror * dx}px`);
   tile.style.setProperty('--zoom-y', `${dy}px`);
   tile.style.setProperty('--poster-zoom', z);
